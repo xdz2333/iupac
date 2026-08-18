@@ -1,0 +1,184 @@
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./xterm/xterm.css">
+<script src='./xterm/xterm.js'></script>
+<script src='./xterm-addon-fit/xterm-addon-fit.js'></script>
+<body>
+    <div class="page package-page">
+        <div class="package-top">
+            <button class="repo-edit-btn" onclick="switchpage(window.focuspage);">返回</button>            
+        </div>
+        <div class="package-scroll-aera scroll-aera">
+            <div class="package-header">
+                <div class="package-header-left">
+                    <img width="128" height="128" class="package-icon" id="package-icon">
+                    <div class="package-title">
+                        <span class="package-name">包名称</span>
+                        <span class="package-author">包作者</span>
+                    </div>
+                </div>
+                <div class="package-header-right">
+                    <button class="package-modify-btn"></button>
+                </div>
+            </div>
+            <hr>
+            <span class="package-desc-header">包介绍</span>
+            <span class="package-desc-content" id="package-desc">包介绍</span>
+            <hr>
+            <span class="package-desc-header">包详细信息</span>
+            <div class="package-info">
+                <div class="package-info-part">
+                    <span class="package-info-header">版本</span>
+                    <span class="package-info-content" id="package-version">包详细信息</span>
+                    <span class="package-info-header">大小</span>
+                    <span class="package-info-content" id="package-size">包详细信息</span>
+                    <span class="package-info-header">仓库</span>
+                    <span class="package-info-content" id="package-repo">包详细信息</span>
+                </div>
+                <div class="package-info-part">
+                    <span class="package-info-header">更新时间</span>
+                    <span class="package-info-content" id="package-updatetime">包详细信息</span>
+                    <span class="package-info-header">项目地址</span>
+                    <span class="package-info-content" id="package-url">包详细信息</span>
+                </div>
+            </div>
+            <div class="action-title-div" style="margin:0">
+                <span class="action-title" id="package-depend-type"></span>
+                <hr>
+            </div>
+            <div class="action-tree-aera action-package-aera" style="margin:0"></div>
+        </div>
+    </div>
+    <div class="page search-page">
+        <div class="search-aera">
+            <div class="search-div" style="width:100%;">
+                <svg width="25" height="25" fill="none" stroke="#777777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input class="search-input top-input">
+            </div>
+        </div>
+        <div>
+            <div class="search-suggest-div"></div>
+        </div>
+        <div style="margin:0 20px;">
+            <span class="search-result-text">搜索结果</span>
+            <hr>
+        </div>
+        <div class="search-scroll-aera scroll-aera"></div>
+    </div>
+    <div class="page update-page">
+        <div class="search-aera">
+            <div class="search-div">
+                <svg width="25" height="25" fill="none" stroke="#777777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input class="top-input update-input">
+            </div>
+            <button class="repo-edit-btn" style="width:10%;" onclick="pkgfilter('update',null)">取消</button>
+        </div>
+        <div style="margin:0 20px;">
+            <div class="search-header-row">
+                <span class="search-result-text">待更新的包</span>
+                <div class="search-header-right">
+                    <button class="repo-edit-btn" onclick="switchpage('terminal');pywebview.api.updatenonaurpkg()">更新所有非AUR包</button>
+                    <button class="repo-edit-btn" onclick="switchpage('terminal');pywebview.api.updateaurpkg()">更新所有AUR包</button>
+                </div>
+            </div>
+            <hr>
+        </div>
+        <div class="update-scroll-aera scroll-aera"></div>
+        <div class="update-filter-aera scroll-aera" style="display:none;"></div>
+    </div>
+    <div class="page installed-page">
+        <div class="search-aera">
+            <div class="search-div">
+                <svg width="25" height="25" fill="none" stroke="#777777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input class="top-input installed-input">
+            </div>
+            <button class="repo-edit-btn" style="width:10%;" onclick="pkgfilter('installed',null)">取消</button>
+        </div>
+        <div style="margin:0 20px;">
+            <span class="search-result-text">已安装的包</span>
+            <hr>
+        </div>
+        <div class="installed-scroll-aera scroll-aera"></div>
+        <div class="installed-filter-aera scroll-aera" style="display:none;"></div>
+    </div>
+    <div class="page action-page">
+        <div class="package-top">
+            <button class="repo-edit-btn" onclick="switchpage(window.focuspage);">返回</button>            
+        </div>
+        <div class="scroll-aera action-scroll-aera" style="padding-top:0;">
+            <div class="action-title-div">
+                <span class="action-title">安装</span>
+                <hr>
+            </div>
+            <div class="action-tree-aera action-install-aera"></div>
+            <div class="action-title-div">
+                <span class="action-title">更新</span>
+                <hr>
+            </div>
+            <div class="action-tree-aera action-update-aera"></div>
+            <div class="action-title-div">
+                <span class="action-title">卸载</span>
+                <hr>
+            </div>
+            <div class="action-tree-aera action-remove-aera"></div>
+        </div>
+        <button onclick="modifypkg()" class="action-prime-btn">执行操作</button>
+        <button onclick="clearaction()" class="action-second-btn">清除操作</button>
+    </div>
+    <div class="page repo-page">
+        <div class="repo-btns">
+            <button class="repo-edit-btn" onclick="switchpage('terminal');pywebview.api.updateallrepo()">更新所有仓库</button>
+            <button class="repo-edit-btn" id="repo-add-repo" onclick="editrepo(-1)">+</button>
+        </div>
+        <div class="repo-header">
+            <span class="repo-title">所有仓库</span>
+            <hr>
+        </div>
+        <div class="repo-scroll-aera scroll-aera"></div>
+        <dialog class="repo-dialog">
+            <div class="repo-dialog-row">
+                <input class="repo-input" id="repo-name-input">
+                <span class="repo-dialog-label">仓库名</span>
+            </div>
+            <div class="repo-dialog-row">
+                <input class="repo-input" id="repo-server-input">
+                <span class="repo-dialog-label">仓库服务器(官方仓库留空即可)</span>
+            </div>
+            <div class="repo-dialog-row">
+                <input class="repo-checkbox" id="repo-official-input" type="checkbox">
+                <span class="repo-dialog-label">官方仓库</span>
+            </div>
+            <button class="repo-dialog-btn" onclick="saverepo()">保存更改</button>
+            <button class="repo-dialog-btn" onclick="closerepodialog();document.querySelector('.repo-dialog').close()">取消</button>
+        </dialog>
+    </div>
+    <div class='page terminal-page'>
+        <div class="action-title-div terminal-header">
+            <span class="action-title">系统终端安装日志</span>
+            <button class="repo-edit-btn" onclick="pywebview.api.stoppkexec()">强制结束进程</button>
+        </div>
+        <div class="terminal-content"></div>
+    </div>
+    <div class="action-aera" onclick="switchpage('action')">
+        <span class="action-text">执行对于</span>
+        <span class="action-text action-num">0</span>
+        <span class="action-text">个软件包的更改</span>
+    </div>
+    <div class="bottom-aera">
+        <div class="bottom-div bottom-terminal">
+            终端日志
+        </div>
+        <div class="bottom-div bottom-repo">
+            仓库
+        </div>
+        <div class="bottom-div bottom-installed">
+            已安装
+        </div>
+        <div class="bottom-div bottom-update">
+            更新
+        </div>
+        <div class="bottom-div bottom-div-focus bottom-search">
+            搜索
+        </div>
+    </div>
+</body>
+<script src="./script.js"></script>
