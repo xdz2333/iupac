@@ -9,7 +9,7 @@ from sys import exit
 import socket
 import fcntl
 import json
-if not os.path.isfile('./models/translator'):
+if not os.path.isfile('./models/translator/model.bin'):
     print('没有检测到模型，可能是因为你还没有运行模型解压脚本，请在终端运行./deflat-model.sh')
     exit(0)
 _original_getaddrinfo = socket.getaddrinfo
@@ -286,7 +286,7 @@ class Api:
             return
         for pkgname in pkglist:
             for n in pkgname:
-                if (n not in [' ','-','.']) and (ord(n)<65 or ord(n)>122):
+                if (n not in [' ','-','.']) and (ord(n)<48 or (ord(n)>57 and ord(n)<65) or ord(n)>122):
                     raise ValueError('包名格式错误')
         if action not in ['-S','-R']:
             raise ValueError('只能进行-S或-R操作')
@@ -388,7 +388,7 @@ class Api:
 
 api=Api()
 window = webview.create_window('iupac','static/index.html',js_api=api)
-webview.start()
+webview.start(gui='gtk')
 api.translatestop()
 os.kill(pidtranslate,15)#sigterm
 os.waitpid(pidtranslate,0)
